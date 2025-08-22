@@ -1,0 +1,17 @@
+python main.py
+
+ON A NEW TERMINAL
+$env:PYTHONPATH="."
+python api/app.py
+
+
+
+
+ Invoke-WebRequest -Uri "http://127.0.0.1:5000/predict_route" `
+>>   -Method POST `
+>>   -Headers @{ "Content-Type" = "application/json" } `
+>>   -Body '{ "latency": 2.5, "congested": 0, "lat_a_b": 2, "lat_b_c": 1, "lat_a_c": 4 }'
+
+ON A NEW TERMINAL
+$env:PYTHONPATH="."
+python visualize/plot_network.py
